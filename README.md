@@ -1,3 +1,93 @@
+🌐 Personal Portfolio — Steven Christiano
+
+A modern, animated, and fully responsive personal portfolio built with Next.js, Tailwind CSS, and Framer Motion.
+Showcasing experience, projects, and contact information with clean UI and smooth transitions.
+
+🚀 Features
+
+⚡ Next.js 14 App Router
+
+🎨 Tailwind CSS for styling
+
+🌀 Framer Motion animations
+
+💡 Dynamic Sections: Home, About, Education, Experience, Projects, Contact
+
+🧊 Glassmorphism UI
+
+📱 Fully responsive design
+
+🖼 Project cards ready for deployment links
+
+✉ Demo contact form
+
+📦 Tech Stack
+
+Frontend:
+
+Next.js
+
+React
+
+Tailwind CSS
+
+Framer Motion
+
+Lucide Icons
+
+📁 Project Structure
+```bash
+/src
+  /app
+    /components
+    /about
+    /experience
+    /projects
+    /contact
+    /...
+  globals.css
+```
+🛠 Installation & Setup
+# Clone the repo
+git clone https://github.com/your-username/your-portfolio.git
+
+# Move into project folder
+cd your-portfolio
+
+# Install dependencies
+npm install
+
+# Run the development server
+npm run dev
+
+🚀 Deployment
+
+This project is ready to deploy on:
+
+Vercel (recommended)
+
+Netlify
+
+Cloudflare Pages
+
+Deploy with Vercel:
+```bash
+npm i -g vercel
+vercel
+```
+📬 Contact
+
+Email: stevenc1707@gmail.com
+
+GitHub: https://github.com/StevenChristiano
+
+LinkedIn: https://www.linkedin.com/in/liem-steven-christiano-hartono-a9718132b/
+
+📄 License
+
+This project is open-source under the MIT License.
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
