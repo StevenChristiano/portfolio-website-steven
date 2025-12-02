@@ -24,3 +24,160 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* Fireflies keyframes */
+@keyframes rise {
+  0% {
+    transform: translateY(0) translateX(var(--tx, 0%)) scale(1);
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-120vh) translateX(calc(var(--tx, 0%)*0.6)) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-120vh) translateX(calc(var(--tx, 0%)*0.6)) scale(1.15);
+    opacity: 0;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(0) translateX(calc(var(--tx, 0%))) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  20% { opacity: 0.5; }
+  40% { opacity: 0.9; }
+  60% { opacity: 0.55; }
+  80% { opacity: 0.95; }
+  100% { opacity: 0.9; }
+}
+
+/* small helper to ensure hero content sits above the animation */
+.hero-content {
+  position: relative;
+  z-index: 1000;
+}
+
+/* skill bounce keyframe & utility */
+@keyframes bounce-skill {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.04);
+    opacity: 0.95;
+  }
+}
+
+/* wrapper untuk setiap skill (menggunakan CSS variable --delay untuk stagger) */
+.skill-badge {
+  animation-name: bounce-skill;
+  animation-duration: 1200ms;
+  animation-timing-function: cubic-bezier(.2,.8,.2,1);
+  animation-iteration-count: infinite;
+  animation-delay: var(--delay, 0ms);
+  will-change: transform, opacity;
+}
+
+/* sedikit polish: glass/soft shadow, responsive sizing */
+.skill-badge-inner {
+  background: linear-gradient(180deg, rgba(10, 40, 85, 0), rgba(30, 101, 215, 0));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Carousel wrapper */
+.skills-carousel {
+  overflow: hidden;
+  position: relative;
+}
+
+/* track: kita akan translate track ke kiri */
+.skills-track {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  border: #ffffff 1px;
+  /* duplikat konten sehingga terlihat infinite */
+  /* animasi menggeser track ke kiri */
+  animation: scroll-left linear infinite;
+  animation-duration: var(--scroll-duration, 14s);
+}
+
+/* agar loop seamless, kita set min-width: max-content pada item */
+.skill-item {
+  flex: 0 0 auto;
+}
+
+/* keyframes: geser sejauh lebar track duplikat (100%) */
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* -50% karena kita duplikat isi */
+}
+
+/* pause on hover/focus for accessibility */
+.skills-carousel:hover .skills-track,
+.skills-carousel:focus-within .skills-track {
+  animation-play-state: paused;
+}
+
+/* reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .skills-track {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* typing effect */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 18ch }
+}
+.animate-typing {
+  animation: typing 2s steps(30), blink 0.75s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { border-color: transparent }
+  50% { border-color: currentColor }
+}
+
+/* slide up effect */
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.7s ease-out;
+}
+
+
+/* font code */
+.source-code-pro-fontText {
+  font-family: "Source Code Pro", monospace;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
